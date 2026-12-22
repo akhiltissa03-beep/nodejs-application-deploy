@@ -61,6 +61,4 @@ jobs:
         if: github.event_name == 'push'
         env:
           HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-        run: |
-          curl --fail --silent --show-error -G "$HOOK" \
-            --data-urlencode "imgURL=$IMAGE:$GITHUB_SHA"
+        run: curl --fail-with-body --silent --show-error "$HOOK"
